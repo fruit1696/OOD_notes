@@ -1,0 +1,32 @@
+#  Coffee Ordering System – Decorator Pattern Demo
+
+This shows how to build coffee orders step-by-step using the Decorator Design Pattern.
+
+
+---
+
+## How It Works
+
+1. Base Coffee
+   - Start with a simple drink, e.g. `HouseCoffee()`.
+
+2. Wrap with Decorators 
+   - Add `SizeOption` for Small / Medium / Large.
+   - Add `EspressoShot` or `MilkAlternative` (or more) around the drink.
+
+3. Chain Everything  
+   - Each decorator wraps the previous object, updating its `get_price()` and `get_description()`.
+
+This is exactly how the Decorator Pattern works:  
+> “Instead of building giant subclasses for every combination, wrap the base object with reusable feature classes.”
+
+---
+
+
+## Why This Is Useful
+
+1. Shows object composition instead of complex inheritance.
+
+2. Easy to add new toppings or sizes—just make another decorator!
+
+3. Realistic pattern often used for pricing, UI components, file streams, etc.
