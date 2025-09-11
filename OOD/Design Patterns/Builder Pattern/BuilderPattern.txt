@@ -1,20 +1,19 @@
-## Lets understand Builder Pattern 
+Lets understand Builder Pattern 
 
-### The Problem
+The Problem
 
-Sometimes you need to create something that has **lots of options**.
+Sometimes you need to create something that has lots of options.
 If you try to build it all in one go (like a giant constructor in code), it gets messy.
-You end up forcing people to take *one fixed version* or write a monster function with 20 parameters.
+You end up forcing people to take one fixed version or write a monster function with 20 parameters.
 
----
 
-### Without Builder (Rigid Way)
+Without Builder (Rigid Way)
 
-Imagine a pizza shop that sells **only one fixed pizza**:
+Imagine a pizza shop that sells only one fixed pizza:
 
-* Large
-* Thin crust
-* Cheese + mushrooms + onions
+Large
+Thin crust
+Cheese + mushrooms + onions
 
 If you want extra cheese? Too bad.
 If you hate onions? Too bad.
@@ -22,103 +21,87 @@ You’re stuck with what they give you.
 
 In code, this is like a constructor that builds the whole object in one shot—you can’t easily tweak parts.Right?
 
----
-
-### Now with Builder (Flexible Way)
+Now with Builder (Flexible Way)
 
 Imagine a better pizza shop.
-You don’t get one fixed pizza—you **build it step by step**:
+You don’t get one fixed pizza—you build it step by step:
 
 1. Choose size → Small / Medium / Large
 2. Choose crust → Thin / Thick / Cheese burst
 3. Choose toppings → Pepperoni, veggies, extra cheese
 4. Choose sauce → Spicy, mild, white sauce
 
-Finally, you say to chef : **“Build this pizza for me.”**
-The chef brings *your* pizza, exactly as you picked.
+Finally, you say to the chef : “Build this pizza for me.”
+The chef brings your pizza, exactly as you picked.
 
-In code, the Builder lets you **set pieces one by one and then finalize with a `build()` method.Got it?
+In code, the Builder lets you set pieces one by one and then finalize with a `build()` method.Got it?
 
----
-
-### Big Idea (One-Liner)
-
-**Builder Pattern = build complicated things step by step, with choices at each step, and only finish when you’re ready.**
-
----
-Perfect. Let’s lock in the **theory definition first**—clean, technical, but not overcomplicated. Then later we can map it to code.
-
----
-
-## Builder Pattern – Technical Explanation
-
-**Definition:**
-The Builder Pattern is a **creational design pattern** used to construct complex objects step by step. Instead of forcing you to pass all the parameters into a single constructor, it lets you build an object gradually by setting only the parts you care about, and then finalizing it with a `build()` method.
-
----
-
-**Key Points:**
-
-1. **Separates construction from representation**
-
-   * The process of creating an object is separate from the final object itself.
-   * This means you can use the same steps to create different versions of the object.
-
-        What do "Creation" and "Representation" mean here?
-        Creation = The process or steps you follow to build the object.
-        Like: Adding the dough, sauce, cheese, and toppings in order.
+Big Idea
+Builder Pattern = build complicated things step by step, with choices at each step, and only finish when you’re ready.
 
 
-        Representation = The final form or structure of the object you build.
-        Like: A finished pizza with a certain crust type, toppings, and size.
+Perfect. Let’s  do a little bit of theory definition first
+
+Builder Pattern – Technical Explanation
+
+The Builder Pattern is a creational design pattern used to construct complex objects step by step. 
+Instead of forcing you to pass all the parameters into a single constructor, it lets you build an object gradually by setting only the parts you care about, and then finalizing it with a build() method.
 
 
-        Because:
-        You might want to build different variations of the object by changing the steps or ingredients.
-        You want to use the same construction process to build different representations.
+Key Points:
+
+1. Separates construction from representation
+
+The process of creating an object is separate from the final object itself.
+This means you can use the same steps to create different versions of the object.
+
+What do "Creation" and "Representation" mean here?
+
+Creation = The process or steps you follow to build the object.
+Like: Adding the dough, sauce, cheese, and toppings in order.
+
+Representation = The final form or structure of the object you build.
+Like: A finished pizza with a certain crust type, toppings, and size.
+
+Because you might want to build different variations of the object by changing the steps or ingredients. And you want to use the same construction process to build different representations.
 
 
-2. **Step-by-step customization**
+2. Step-by-step customization
 
-   * You don’t need to know all the details at once.
-   * You can configure the object piece by piece.
+    You don’t need to know all the details at once.
+    You can configure the object piece by piece.
 
-3. **Readability and flexibility**
+3. Readability and flexibility
 
-   * Code looks cleaner compared to constructors with 10+ arguments.
-   * You can skip optional steps.
+    Code looks cleaner compared to constructors with 10+ arguments.
+    You can skip optional steps.
 
----
 
-**When to Use:**
 
-* When the object has **lots of optional fields** or configuration.
-* When you don’t want to deal with a constructor that takes a huge list of parameters.
-* When different variations of the object are needed, but the creation steps are mostly the same.
+When to Use:
 
----
+ When the object has lots of optional fields or configuration.
+ When you don’t want to deal with a constructor that takes a huge list of parameters.
+ When different variations of the object are needed, but the creation steps are mostly the same.
 
-**Real-world examples**:
+
+Real-world examples:
 
 Building a complex UI component (windows, buttons, layouts).
 Constructing SQL queries step-by-step.
 Creating configurable reports or documents.
 Building custom pizzas, cars, or houses with various options.
 
----
 
-**Structure (in UML-ish terms):**
+Structure (in UML-ish terms):
 
-* **Builder (interface/abstract):** Defines the steps for building the product.
-* **ConcreteBuilder:** Implements the steps and knows how to assemble the object.
-* **Product:** The final object that gets built.
-* **Director (optional):** Orchestrates the building process if you want a fixed recipe.
+ Builder (interface/abstract): Defines the steps for building the product.
+ ConcreteBuilder: Implements the steps and knows how to assemble the object.
+ Product: The final object that gets built.
+ Director (optional): Orchestrates the building process if you want a fixed recipe.
 
----
+The Builder Pattern is about constructing complex objects step by step, separating the process of building from the final product, and giving flexibility in how the object is assembled.
 
-> The Builder Pattern is about **constructing complex objects step by step, separating the process of building from the final product, and giving flexibility in how the object is assembled.**
+Now, once this is clear, we can jump into the  template and you can find it both in python and java.
 
----
-
-Now, once this is clear, we can jump into the ** template** you can find it both in python and java.
 
